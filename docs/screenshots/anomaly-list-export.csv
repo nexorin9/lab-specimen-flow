@@ -1,0 +1,18 @@
+﻿# 《标本流转异常清单》
+# 生成时刻：2026-12-09T16:58:20.268Z
+# 筛选条件：全部
+# 导出条数：13（筛选前异常 13 条）
+标本号,仪器号,项目名,当前步骤,状态,失败类别,失败证据句,重试次数,等待时长,回执号,来源定位,来源行号,失败类别置信度
+LAB202612090402,BC-6800,血钠,回传 LIS,待人工处理,服务异常,HTTP 503 upstream unavailable,3,04:12,—,bc-6800-export.csv 第 18 行（未核对原文）,18,—
+LAB202612090301,AU6800-02,血钾,回传 LIS,待人工处理,通信中断,E-104 COMM TIMEOUT after 3 retries,3,03:12,—,au6800-02-export.csv 第 12 行（未核对原文）,12,—
+LAB202612090318,AU6800-02,肌酐,回传 LIS,待人工处理,通信中断,E-104 COMM TIMEOUT after 3 retries,3,02:12,—,au6800-02-export.csv 第 29 行（未核对原文）,29,—
+LAB202612090322,AU6800-02,葡萄糖,回传 LIS,待人工处理,通信中断,E-104 COMM TIMEOUT after 3 retries,2,01:12,—,au6800-02-export.csv 第 33 行（未核对原文）,33,—
+LAB202612090340,AU6800-02,总胆红素,收样,待人工处理,条码不匹配,BARCODE MISMATCH: scan id != request id,1,01:12,—,au6800-02-export.csv 第 51 行（未核对原文）,51,—
+LAB202612090355,AU6800-02,白蛋白,收样,待人工处理,条码不匹配,BARCODE MISMATCH: scan id != request id,1,01:12,—,au6800-02-export.csv 第 66 行（未核对原文）,66,—
+LAB202612090361,AU6800-02,谷丙转氨酶,回传 LIS,待人工处理,未归因（模型不可达）,MODEL_NETWORK_ERROR: 模型端点连不上（ECONNREFUSED）,3,01:12,—,au6800-02-export.csv 第 72 行（未核对原文）,72,—
+LAB202612090415,BC-6800,血氯,回传 LIS,待人工处理,服务异常,HTTP 503 upstream unavailable,3,01:12,—,bc-6800-export.csv 第 31 行（未核对原文）,31,—
+LAB202612090421,BC-6800,凝血酶原时间,回传 LIS,待人工处理,配置错,HTTP 400 field specimen_no required,1,01:12,—,bc-6800-export.csv 第 37 行（未核对原文）,37,—
+LAB202612090508,C800-01,肌酐,上机,待人工处理,标本凝血,E-221 SAMPLE COAGULATED: aspirate blocked,1,01:12,—,c800-01-export.csv 第 24 行（未核对原文）,24,—
+LAB202612090514,C800-01,尿素,产出与裁决,待人工处理,结果不可回传,OBX|1|NM|U^尿素||12.8|mmol/L|2.6-8.0|H|||P|||20261209094100,0,01:12,—,c800-01-export.csv 第 30 行（未核对原文）,30,—
+LAB202612090527,C800-01,碳酸氢根,回传 LIS,待人工处理,网络错,ECONNRESET: connection reset by peer,2,01:12,—,c800-01-export.csv 第 43 行（未核对原文）,43,—
+LAB202612091236,AU6000,氯,产出与裁决,待人工处理,结果不可回传,—,0,00:12,—,export-sample.csv 第 5 行（未核对原文）,5,—

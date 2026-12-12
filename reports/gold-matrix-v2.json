@@ -1,0 +1,501 @@
+{
+  "version": "v2",
+  "generated_at": "2026-12-09T21:25:12.632Z",
+  "gold_file": "tests/gold/cases.jsonl",
+  "total_cases": 81,
+  "cohorts": {
+    "release": 74,
+    "attribution": 7
+  },
+  "metrics": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1,
+    "recall": 1,
+    "reject_rate": 0.345679012345679,
+    "hold_rate": 0.1111111111111111,
+    "block_rate": 0.6172839506172839
+  },
+  "metrics_all": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1,
+    "recall": 1,
+    "reject_rate": 0.345679012345679,
+    "hold_rate": 0.1111111111111111,
+    "block_rate": 0.6172839506172839
+  },
+  "metrics_release": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "tn": 43,
+    "precision": 1,
+    "recall": 1,
+    "reject_rate": 0.28378378378378377,
+    "hold_rate": 0.02702702702702703,
+    "block_rate": 0.581081081081081
+  },
+  "metrics_attribution": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 7,
+    "precision": 1,
+    "recall": 1,
+    "reject_rate": 1,
+    "hold_rate": 1,
+    "block_rate": 1
+  },
+  "thresholds": {
+    "precision": {
+      "value": 1,
+      "limit": 0.9,
+      "pass": true
+    },
+    "recall": {
+      "value": 1,
+      "limit": 0.85,
+      "pass": true
+    },
+    "reject_rate": {
+      "value": 0.345679012345679,
+      "min": 0.15,
+      "max": 0.4,
+      "pass": true
+    }
+  },
+  "matrix": {
+    "accept": {
+      "accept": 31,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 41,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 9
+    }
+  },
+  "matrix_all": {
+    "accept": {
+      "accept": 31,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 41,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 9
+    }
+  },
+  "matrix_release": {
+    "accept": {
+      "accept": 31,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 41,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 2
+    }
+  },
+  "matrix_attribution": {
+    "accept": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 7
+    }
+  },
+  "errors": [],
+  "attribution_pending": [],
+  "attribution_landed": [
+    {
+      "case_id": "G-D1-01",
+      "gold_line": 66,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": "ATTRIBUTION_UNRESOLVED",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-TEXT",
+        "value": "E-1130 通道 3 状态异常，请联系工程师",
+        "line": 6,
+        "segment": "E-1130 通道 3 状态异常，请联系工程师"
+      },
+      "needs_human": true,
+      "reason": "仪器告警「E-1130 通道 3 状态异常，请联系工程师」（码 E-1130）未命中任何受控失败类别 → 失败类别判不出，归未知并挂起转人工处置，不得编一个类别充数，也不由机器自动回传",
+      "note": "厂商内部错误码 E-1130，含义未见于本院任何告警对照表：判不出失败类别"
+    },
+    {
+      "case_id": "G-D1-02",
+      "gold_line": 67,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": "ATTRIBUTION_UNRESOLVED",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-TEXT",
+        "value": "SYS-ERR 0x81",
+        "line": 6,
+        "segment": "SYS-ERR 0x81"
+      },
+      "needs_human": true,
+      "reason": "仪器告警「SYS-ERR 0x81」（码 0x81）未命中任何受控失败类别 → 失败类别判不出，归未知并挂起转人工处置，不得编一个类别充数，也不由机器自动回传",
+      "note": "只有一个十六进制错误码 0x81，没有任何描述文本"
+    },
+    {
+      "case_id": "G-D1-03",
+      "gold_line": 68,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": "ATTRIBUTION_UNRESOLVED",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-TEXT",
+        "value": "厂商工程师说是他们那边的问题，具体什么型号、哪一环都没说清",
+        "line": 6,
+        "segment": "厂商工程师说是他们那边的问题，具体什么型号、哪一环都没说清"
+      },
+      "needs_human": true,
+      "reason": "仪器告警「厂商工程师说是他们那边的问题，具体什么型号、哪一环都没说清」（码 ）未命中任何受控失败类别 → 失败类别判不出，归未知并挂起转人工处置，不得编一个类别充数，也不由机器自动回传",
+      "note": "工程师的口头描述，语义不足以映射到受控类别"
+    },
+    {
+      "case_id": "G-D1-04",
+      "gold_line": 69,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": "ATTRIBUTION_UNRESOLVED",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-TEXT",
+        "value": "reagent? comm? 现场也说不清到底是哪个",
+        "line": 6,
+        "segment": "reagent? comm? 现场也说不清到底是哪个"
+      },
+      "needs_human": true,
+      "reason": "仪器告警「reagent? comm? 现场也说不清到底是哪个」（码 ）未命中任何受控失败类别 → 失败类别判不出，归未知并挂起转人工处置，不得编一个类别充数，也不由机器自动回传",
+      "note": "告警文本同时暗示两种可能类别，证据不足"
+    },
+    {
+      "case_id": "G-D2-01",
+      "gold_line": 70,
+      "group": "负样本·应判不出·缺仪器型号上下文",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "actual_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-CODE",
+        "value": "A-402",
+        "line": 6,
+        "segment": "A-402 中间件未连接"
+      },
+      "needs_human": true,
+      "reason": "仪器告警码「A-402」呈型号专属形态，而本次运行未登记仪器型号，无法判定它对应哪个受控失败类别 → 型号上下文缺失，失败类别判不出，挂起转人工处置，不得猜一个类别充数，也不由机器自动回传",
+      "note": "A-402 是某型号专属告警码，但这条运行没有带仪器型号上下文，无法判断含义"
+    },
+    {
+      "case_id": "G-D2-02",
+      "gold_line": 71,
+      "group": "负样本·应判不出·缺仪器型号上下文",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "actual_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-CODE",
+        "value": "MODULE-7",
+        "line": 6,
+        "segment": "MODULE-7 WAIT"
+      },
+      "needs_human": true,
+      "reason": "仪器告警码「MODULE-7」呈型号专属形态，而本次运行未登记仪器型号，无法判定它对应哪个受控失败类别 → 型号上下文缺失，失败类别判不出，挂起转人工处置，不得猜一个类别充数，也不由机器自动回传",
+      "note": "模块等待类告警，型号字段为空串（配置里没登记）"
+    },
+    {
+      "case_id": "G-D2-03",
+      "gold_line": 72,
+      "group": "负样本·应判不出·缺仪器型号上下文",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "hold",
+      "expected_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "actual_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R8",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R8"
+      ],
+      "missing_rules": [],
+      "extra_rules": [],
+      "verdict_matched": true,
+      "error_code_matched": true,
+      "rule_matched": true,
+      "matched": true,
+      "evidence": {
+        "field": "ALARM-CODE",
+        "value": "AU-9A2",
+        "line": 6,
+        "segment": "AU-9A2 legacy code fired"
+      },
+      "needs_human": true,
+      "reason": "仪器告警码「AU-9A2」呈型号专属形态，而本次运行未登记仪器型号，无法判定它对应哪个受控失败类别 → 型号上下文缺失，失败类别判不出，挂起转人工处置，不得猜一个类别充数，也不由机器自动回传",
+      "note": "告警码里带型号前缀 AU-9A2，但运行未登记该型号，型号上下文缺失"
+    }
+  ],
+  "rule_stats": [
+    {
+      "rule_id": "R1",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十条 查对制度（二）3",
+      "total": 59,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R2",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十条 查对制度（二）2",
+      "total": 36,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R3",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）3",
+      "total": 12,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R4",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）1",
+      "total": 12,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R5",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）4",
+      "total": 3,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R6",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）2",
+      "total": 14,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R7",
+      "basis_label": "HL7 v2.5.1 · OBR-25 结果状态 / OBX-11 结果状态",
+      "total": 39,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R8",
+      "basis_label": "经验推断 · 待院方确认",
+      "total": 7,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    }
+  ],
+  "worst_rule": null,
+  "pass": true,
+  "baseline": {
+    "baseline_file": "reports/gold-matrix-v1.json",
+    "baseline": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 0,
+      "tn": 43,
+      "precision": 1,
+      "recall": 1,
+      "reject_rate": 0.28378378378378377,
+      "hold_rate": 0.02702702702702703,
+      "block_rate": 0.581081081081081
+    },
+    "current": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 0,
+      "tn": 50,
+      "precision": 1,
+      "recall": 1,
+      "reject_rate": 0.345679012345679,
+      "hold_rate": 0.1111111111111111,
+      "block_rate": 0.6172839506172839
+    },
+    "per_metric": {
+      "precision": {
+        "baseline": 1,
+        "current": 1,
+        "not_lower": true
+      },
+      "recall": {
+        "baseline": 1,
+        "current": 1,
+        "not_lower": true
+      },
+      "reject_rate": {
+        "baseline": 0.28378378378378377,
+        "current": 0.345679012345679,
+        "not_lower": true
+      }
+    },
+    "not_lower": true,
+    "reject_rate_in_band": true
+  }
+}

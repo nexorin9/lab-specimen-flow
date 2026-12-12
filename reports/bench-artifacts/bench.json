@@ -1,0 +1,445 @@
+{
+  "generated_at": "2026-12-09T21:40:05.124Z",
+  "repeat": 3,
+  "corpus": {
+    "dir": "<运行时临时目录，用后即弃>",
+    "generated": true,
+    "count": 720,
+    "seed": 42,
+    "note": "语料为任务 47 的合成语料（720 份标本、seed 42）。合成语料**不参与通过判定**（准确率看 reports/gold-matrix.json），这里只用来量耗时。"
+  },
+  "baseline": {
+    "min_minutes": 40,
+    "max_minutes": 60,
+    "midpoint_minutes": 50,
+    "midpoint_seconds": 3000,
+    "source": "院内既有做法的经验口径（估计值，非秒表实测）",
+    "model": {
+      "per_instrument_ledger_minutes": 5,
+      "per_instrument_call_minutes": 2,
+      "per_round_wrap_minutes": 4
+    },
+    "instruments_min": 5,
+    "instruments_max": 8,
+    "scene_minutes": 32,
+    "residual_minutes": 114,
+    "residual_minutes_per_item": 1
+  },
+  "product": {
+    "median_ms": 368,
+    "median_seconds": 0.368,
+    "rounds_ms": [
+      407,
+      368,
+      366
+    ],
+    "spread_pct": 11.1,
+    "threshold_seconds": 120,
+    "met": true,
+    "baseline_seconds": 3000,
+    "multiplier": 8152.2,
+    "scope_instruments": 4,
+    "scope_specimens": 720,
+    "scope_observations": 1173,
+    "scope_anomaly_count": 114
+  },
+  "rounds": [
+    {
+      "total_ms": 407,
+      "stages": [
+        {
+          "stage": "inbound",
+          "label": "投递材料到位 + 入站解析",
+          "ms": 34,
+          "share_pct": 8.3,
+          "detail": "HL7 报文 720 份 → 1173 条观测；仪器导出表 → 1173 条观测"
+        },
+        {
+          "stage": "binding",
+          "label": "HIS 侧绑定取数",
+          "ms": 1,
+          "share_pct": 0.2,
+          "detail": "按标本号查 HIS 只读侧 720 次"
+        },
+        {
+          "stage": "engine",
+          "label": "落运行 + 裁决 + 落事件流",
+          "ms": 263,
+          "share_pct": 64.6,
+          "detail": "1173 条运行落 append-only 事件流"
+        },
+        {
+          "stage": "queue",
+          "label": "回传队列筛选",
+          "ms": 0,
+          "share_pct": 0,
+          "detail": "可回传 1065 条；危急值挂起等人签字 23 条（不进回传队列）"
+        },
+        {
+          "stage": "writeback",
+          "label": "过闸门 + 出站写回",
+          "ms": 100,
+          "share_pct": 24.6,
+          "detail": "写回尝试 1065 条、成功 1036 条（回执 1036 个）、失败 29 条"
+        },
+        {
+          "stage": "export",
+          "label": "出《标本流转异常清单》",
+          "ms": 8,
+          "share_pct": 2,
+          "detail": "清单 114 条；CSV 与 XLSX 各落一份（字段一致）"
+        }
+      ],
+      "observation_count": 1173,
+      "specimen_count": 720,
+      "run_count": 1173,
+      "analyzers": [
+        "AU6000",
+        "AU6800",
+        "BC6800",
+        "BS8600"
+      ],
+      "anomaly_count": 114,
+      "held_count": 23,
+      "writeback": {
+        "attempted": 1065,
+        "succeeded": 1036,
+        "failed": 29,
+        "receipts": 1036,
+        "injected_failures": 29,
+        "endpoint": "本机协议替身（127.0.0.1；出站客户端、请求体字段规范、幂等键头与回执语义为真实实现，按幂等键确定性注入 503 失败件；真实院内 LIS 端点本轮不实连）"
+      },
+      "anchors": [
+        {
+          "key": "raw_segment",
+          "label": "报文片段",
+          "field": "裁决原文锚点（详情面板「原始报文」段）",
+          "covered": 114,
+          "total": 114,
+          "sample": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345"
+        },
+        {
+          "key": "evidence_span",
+          "label": "失败证据句",
+          "field": "清单「失败证据句」列",
+          "covered": 114,
+          "total": 114,
+          "sample": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}"
+        },
+        {
+          "key": "attempts",
+          "label": "重试次数",
+          "field": "清单「重试次数」列",
+          "covered": 29,
+          "total": 114,
+          "sample": "已重试 3 次"
+        },
+        {
+          "key": "waiting",
+          "label": "等待时长",
+          "field": "清单「等待时长」列",
+          "covered": 114,
+          "total": 114,
+          "sample": "00:00（同一份产物 2 分钟后再导一次：02:00）"
+        }
+      ],
+      "sample": {
+        "specimen_no": "LAB20261209000028",
+        "analyzer_id": "AU6000",
+        "test_name": "氯",
+        "step_name": "回传",
+        "state": "待人工处理",
+        "category_label": "服务异常",
+        "raw_segment": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345",
+        "evidence_span": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}",
+        "attempts": 3,
+        "waiting_text": "00:00",
+        "source_line_ref": 7,
+        "waiting_text_after_stall": "02:00"
+      },
+      "manual_minutes": 32,
+      "residual_minutes": 114
+    },
+    {
+      "total_ms": 368,
+      "stages": [
+        {
+          "stage": "inbound",
+          "label": "投递材料到位 + 入站解析",
+          "ms": 29,
+          "share_pct": 7.9,
+          "detail": "HL7 报文 720 份 → 1173 条观测；仪器导出表 → 1173 条观测"
+        },
+        {
+          "stage": "binding",
+          "label": "HIS 侧绑定取数",
+          "ms": 1,
+          "share_pct": 0.3,
+          "detail": "按标本号查 HIS 只读侧 720 次"
+        },
+        {
+          "stage": "engine",
+          "label": "落运行 + 裁决 + 落事件流",
+          "ms": 238,
+          "share_pct": 64.6,
+          "detail": "1173 条运行落 append-only 事件流"
+        },
+        {
+          "stage": "queue",
+          "label": "回传队列筛选",
+          "ms": 0,
+          "share_pct": 0,
+          "detail": "可回传 1065 条；危急值挂起等人签字 23 条（不进回传队列）"
+        },
+        {
+          "stage": "writeback",
+          "label": "过闸门 + 出站写回",
+          "ms": 95,
+          "share_pct": 25.8,
+          "detail": "写回尝试 1065 条、成功 1036 条（回执 1036 个）、失败 29 条"
+        },
+        {
+          "stage": "export",
+          "label": "出《标本流转异常清单》",
+          "ms": 5,
+          "share_pct": 1.4,
+          "detail": "清单 114 条；CSV 与 XLSX 各落一份（字段一致）"
+        }
+      ],
+      "observation_count": 1173,
+      "specimen_count": 720,
+      "run_count": 1173,
+      "analyzers": [
+        "AU6000",
+        "AU6800",
+        "BC6800",
+        "BS8600"
+      ],
+      "anomaly_count": 114,
+      "held_count": 23,
+      "writeback": {
+        "attempted": 1065,
+        "succeeded": 1036,
+        "failed": 29,
+        "receipts": 1036,
+        "injected_failures": 29,
+        "endpoint": "本机协议替身（127.0.0.1；出站客户端、请求体字段规范、幂等键头与回执语义为真实实现，按幂等键确定性注入 503 失败件；真实院内 LIS 端点本轮不实连）"
+      },
+      "anchors": [
+        {
+          "key": "raw_segment",
+          "label": "报文片段",
+          "field": "裁决原文锚点（详情面板「原始报文」段）",
+          "covered": 114,
+          "total": 114,
+          "sample": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345"
+        },
+        {
+          "key": "evidence_span",
+          "label": "失败证据句",
+          "field": "清单「失败证据句」列",
+          "covered": 114,
+          "total": 114,
+          "sample": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}"
+        },
+        {
+          "key": "attempts",
+          "label": "重试次数",
+          "field": "清单「重试次数」列",
+          "covered": 29,
+          "total": 114,
+          "sample": "已重试 3 次"
+        },
+        {
+          "key": "waiting",
+          "label": "等待时长",
+          "field": "清单「等待时长」列",
+          "covered": 114,
+          "total": 114,
+          "sample": "00:00（同一份产物 2 分钟后再导一次：02:00）"
+        }
+      ],
+      "sample": {
+        "specimen_no": "LAB20261209000028",
+        "analyzer_id": "AU6000",
+        "test_name": "氯",
+        "step_name": "回传",
+        "state": "待人工处理",
+        "category_label": "服务异常",
+        "raw_segment": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345",
+        "evidence_span": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}",
+        "attempts": 3,
+        "waiting_text": "00:00",
+        "source_line_ref": 7,
+        "waiting_text_after_stall": "02:00"
+      },
+      "manual_minutes": 32,
+      "residual_minutes": 114
+    },
+    {
+      "total_ms": 366,
+      "stages": [
+        {
+          "stage": "inbound",
+          "label": "投递材料到位 + 入站解析",
+          "ms": 28,
+          "share_pct": 7.6,
+          "detail": "HL7 报文 720 份 → 1173 条观测；仪器导出表 → 1173 条观测"
+        },
+        {
+          "stage": "binding",
+          "label": "HIS 侧绑定取数",
+          "ms": 0,
+          "share_pct": 0,
+          "detail": "按标本号查 HIS 只读侧 720 次"
+        },
+        {
+          "stage": "engine",
+          "label": "落运行 + 裁决 + 落事件流",
+          "ms": 239,
+          "share_pct": 65.2,
+          "detail": "1173 条运行落 append-only 事件流"
+        },
+        {
+          "stage": "queue",
+          "label": "回传队列筛选",
+          "ms": 0,
+          "share_pct": 0,
+          "detail": "可回传 1065 条；危急值挂起等人签字 23 条（不进回传队列）"
+        },
+        {
+          "stage": "writeback",
+          "label": "过闸门 + 出站写回",
+          "ms": 92,
+          "share_pct": 25.1,
+          "detail": "写回尝试 1065 条、成功 1036 条（回执 1036 个）、失败 29 条"
+        },
+        {
+          "stage": "export",
+          "label": "出《标本流转异常清单》",
+          "ms": 7,
+          "share_pct": 1.9,
+          "detail": "清单 114 条；CSV 与 XLSX 各落一份（字段一致）"
+        }
+      ],
+      "observation_count": 1173,
+      "specimen_count": 720,
+      "run_count": 1173,
+      "analyzers": [
+        "AU6000",
+        "AU6800",
+        "BC6800",
+        "BS8600"
+      ],
+      "anomaly_count": 114,
+      "held_count": 23,
+      "writeback": {
+        "attempted": 1065,
+        "succeeded": 1036,
+        "failed": 29,
+        "receipts": 1036,
+        "injected_failures": 29,
+        "endpoint": "本机协议替身（127.0.0.1；出站客户端、请求体字段规范、幂等键头与回执语义为真实实现，按幂等键确定性注入 503 失败件；真实院内 LIS 端点本轮不实连）"
+      },
+      "anchors": [
+        {
+          "key": "raw_segment",
+          "label": "报文片段",
+          "field": "裁决原文锚点（详情面板「原始报文」段）",
+          "covered": 114,
+          "total": 114,
+          "sample": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345"
+        },
+        {
+          "key": "evidence_span",
+          "label": "失败证据句",
+          "field": "清单「失败证据句」列",
+          "covered": 114,
+          "total": 114,
+          "sample": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}"
+        },
+        {
+          "key": "attempts",
+          "label": "重试次数",
+          "field": "清单「重试次数」列",
+          "covered": 29,
+          "total": 114,
+          "sample": "已重试 3 次"
+        },
+        {
+          "key": "waiting",
+          "label": "等待时长",
+          "field": "清单「等待时长」列",
+          "covered": 114,
+          "total": 114,
+          "sample": "00:00（同一份产物 2 分钟后再导一次：02:00）"
+        }
+      ],
+      "sample": {
+        "specimen_no": "LAB20261209000028",
+        "analyzer_id": "AU6000",
+        "test_name": "氯",
+        "step_name": "回传",
+        "state": "待人工处理",
+        "category_label": "服务异常",
+        "raw_segment": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345",
+        "evidence_span": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}",
+        "attempts": 3,
+        "waiting_text": "00:00",
+        "source_line_ref": 7,
+        "waiting_text_after_stall": "02:00"
+      },
+      "manual_minutes": 32,
+      "residual_minutes": 114
+    }
+  ],
+  "anchors": [
+    {
+      "key": "raw_segment",
+      "label": "报文片段",
+      "field": "裁决原文锚点（详情面板「原始报文」段）",
+      "covered": 114,
+      "total": 114,
+      "sample": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345"
+    },
+    {
+      "key": "evidence_span",
+      "label": "失败证据句",
+      "field": "清单「失败证据句」列",
+      "covered": 114,
+      "total": 114,
+      "sample": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}"
+    },
+    {
+      "key": "attempts",
+      "label": "重试次数",
+      "field": "清单「重试次数」列",
+      "covered": 29,
+      "total": 114,
+      "sample": "已重试 3 次"
+    },
+    {
+      "key": "waiting",
+      "label": "等待时长",
+      "field": "清单「等待时长」列",
+      "covered": 114,
+      "total": 114,
+      "sample": "00:00（同一份产物 2 分钟后再导一次：02:00）"
+    }
+  ],
+  "sample": {
+    "specimen_no": "LAB20261209000028",
+    "analyzer_id": "AU6000",
+    "test_name": "氯",
+    "step_name": "回传",
+    "state": "待人工处理",
+    "category_label": "服务异常",
+    "raw_segment": "OBX|1|NM|CL^氯||105|mmol/L|99-110||||F|||20261209084345",
+    "evidence_span": "HTTP 503 {\"error\":\"upstream unavailable\",\"vendor_code\":\"LIS-503\"}",
+    "attempts": 3,
+    "waiting_text": "00:00",
+    "source_line_ref": 7,
+    "waiting_text_after_stall": "02:00"
+  },
+  "disclaimer": "本报告量的是**耗时**与**锚点覆盖**，不是准确率；判得对不对看 reports/gold-matrix.json（人工标注金标准）。人工基线 40–60 分钟/次是院内既有做法的经验估计值，不是本机秒表实测；本产品替掉的是「找出来 + 说清楚为什么」，向厂商工程师问询那部分人工耗时仍需人做，单列在「残余人工耗时」。"
+}

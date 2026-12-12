@@ -1,0 +1,174 @@
+/* ==========================================================================
+   界面基底样式（只消费令牌，不定义任何裸值）
+   --------------------------------------------------------------------------
+   本文件是令牌层与组件层之间的桥：负责 reset、字体默认值、焦点可见、
+   动效降级与数值列对齐。组件（按钮、表格、抽屉等）在 tasks/components 中
+   自行实现七态，不在基底里重复定义。
+   ========================================================================== */
+
+@import '../../design-system/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+h2 {
+  font-size: var(--text-xl);
+}
+h3 {
+  font-size: var(--text-lg);
+}
+h4 {
+  font-size: var(--text-base);
+}
+
+p {
+  margin: 0;
+}
+
+/* 数值列：表格数字、等待时长、重试次数、占比一律等宽对齐 */
+.tabular,
+td.numeric,
+th.numeric,
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 辅助文字层级 */
+.text-muted {
+  color: var(--color-foreground-muted);
+}
+.text-subtle {
+  color: var(--color-foreground-subtle);
+  font-size: var(--text-xs);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- 焦点可见：每个可交互元素都要有，禁止 outline: none 了事 --- */
+:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+
+/* 键盘焦点在表格行上时同样可见 */
+tr:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --- 表单元素默认态 --- */
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: var(--text-base);
+  color: var(--color-foreground);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-3);
+  min-height: var(--input-h);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-foreground-subtle);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--color-surface-sunken);
+  color: var(--color-foreground-subtle);
+  cursor: not-allowed;
+}
+
+/* --- 表格默认态：粘性表头由组件负责，这里只定数值列与分隔 --- */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  font-weight: var(--weight-medium);
+  color: var(--color-foreground-muted);
+  text-align: left;
+}
+
+/* --- 滚动条 --- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-sunken);
+}
+
+/* --- 动效降级：四档时长全部归零，只保留状态本身 --- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0.01ms;
+    --dur-2: 0.01ms;
+    --dur-3: 0.01ms;
+    --dur-4: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

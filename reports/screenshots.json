@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-09T16:58:21.273Z",
+  "captures": [
+    {
+      "file": "ui-app-main-1440.png",
+      "state": "主屏满数据",
+      "viewport": "1440x900",
+      "how": "真实事件流（报文 + 导出表 + 失败事件）→ 主进程推快照",
+      "bytes": 314957
+    },
+    {
+      "file": "ui-app-critical-pending-1440.png",
+      "state": "挂起待确认",
+      "viewport": "1440x900",
+      "how": "危急值命中院内清单（K 6.8 > 清单上限 6.2）→ 暂停回传等人签字",
+      "bytes": 309769
+    },
+    {
+      "file": "ui-app-manual-failure-1440.png",
+      "state": "失败待人工",
+      "viewport": "1440x900",
+      "how": "回传失败转「待人工处理」，异常清单抽屉按仪器与失败类别聚合",
+      "bytes": 288228
+    },
+    {
+      "file": "ui-app-viewport-1440.png",
+      "state": "主屏满数据",
+      "viewport": "1440px 宽",
+      "how": "真实窗口内容区 1440px 宽（视口不塌校验）",
+      "bytes": 317278
+    },
+    {
+      "file": "ui-app-viewport-1024.png",
+      "state": "主屏满数据",
+      "viewport": "1024px 宽",
+      "how": "真实窗口内容区 1024px 宽（视口不塌校验）",
+      "bytes": 226360
+    },
+    {
+      "file": "ui-app-viewport-768.png",
+      "state": "主屏满数据",
+      "viewport": "768px 宽",
+      "how": "真实窗口内容区 768px 宽（视口不塌校验）",
+      "bytes": 144773
+    },
+    {
+      "file": "ui-app-viewport-390.png",
+      "state": "主屏满数据",
+      "viewport": "390px 宽",
+      "how": "真实窗口内容区 390px 宽（视口不塌校验）",
+      "bytes": 112718
+    },
+    {
+      "file": "ui-app-empty-1440.png",
+      "state": "空态",
+      "viewport": "1440x900",
+      "how": "全新工作站（数据目录为空）刚开机那一刻",
+      "bytes": 90878
+    },
+    {
+      "file": "ui-app-loading-1440.png",
+      "state": "加载态",
+      "viewport": "1440x900",
+      "how": "真实渲染进程在快照到达之前的那一段（HTTP 快照 8 秒后返回）",
+      "bytes": 53665
+    },
+    {
+      "file": "ui-app-error-1440.png",
+      "state": "错态",
+      "viewport": "1440x900",
+      "how": "快照接口 500，界面走真实错误分支（SNAPSHOT_HTTP_ERROR）",
+      "bytes": 82997
+    },
+    {
+      "file": "terminal-session.png",
+      "state": "终端会话",
+      "viewport": "1180px 宽",
+      "how": "真实 CLI stdout（原文另存 terminal-session.txt）",
+      "bytes": 69160
+    },
+    {
+      "file": "anomaly-list-export.png",
+      "state": "导出片段",
+      "viewport": "1480px 宽",
+      "how": "真实导出的 anomaly-list.csv 前若干行（原文另存 anomaly-list-export.csv）",
+      "bytes": 118295
+    }
+  ]
+}

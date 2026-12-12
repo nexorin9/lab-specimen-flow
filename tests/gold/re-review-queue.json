@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-09T14:17:22.219Z",
+  "raised_by": "任务 53「判定内核第二版」：按 reports/gold-matrix-v1.json 的误判清单逐条分析成因时发现 —— 失败归因子集（R8）共 7 例，其中只有 G-D1-01 / G-D2-01 进入过双标复核的 20 例协议样本，其余 5 例的第一标注期望值**从未被第二个人（或第二条独立复读通道）读过**。",
+  "note": "回流复核 = 标注本身可能有问题（标注歧义 / 口径未成文 / 无人复核）的样例，退回复核流程重新读一遍；**不靠改规则迁就一个可能错的标注**（tests/gold/ANNOTATION.md §7.2「改口径，不迁就」）。`npm run gold:review` 会把队列里的样例再复读一遍，结果单独成节（不混进 20 例协议样本的一致率），并把状态回写为本文件。",
+  "cases": [
+    {
+      "case_id": "G-D1-02",
+      "reason": "失败归因子集样例，从未进入双标复核的 20 例协议样本，也不在定向补录名单里 —— 第一标注人的期望值未经第二次独立复读。",
+      "kind": "未经二标",
+      "basis": "tests/gold/ANNOTATION.md §11.1 抽样规则、§7.2 争议处理流程",
+      "status": "reviewed",
+      "review_result": "hold / ATTRIBUTION_UNRESOLVED（规则 R8）· 完全一致"
+    },
+    {
+      "case_id": "G-D1-03",
+      "reason": "失败归因子集样例，从未进入双标复核的 20 例协议样本，也不在定向补录名单里 —— 第一标注人的期望值未经第二次独立复读。",
+      "kind": "未经二标",
+      "basis": "tests/gold/ANNOTATION.md §11.1 抽样规则、§7.2 争议处理流程",
+      "status": "reviewed",
+      "review_result": "hold / ATTRIBUTION_UNRESOLVED（规则 R8）· 完全一致"
+    },
+    {
+      "case_id": "G-D1-04",
+      "reason": "失败归因子集样例，从未进入双标复核的 20 例协议样本，也不在定向补录名单里 —— 第一标注人的期望值未经第二次独立复读。",
+      "kind": "未经二标",
+      "basis": "tests/gold/ANNOTATION.md §11.1 抽样规则、§7.2 争议处理流程",
+      "status": "reviewed",
+      "review_result": "hold / ATTRIBUTION_UNRESOLVED（规则 R8）· 完全一致"
+    },
+    {
+      "case_id": "G-D2-02",
+      "reason": "失败归因子集样例，从未进入双标复核的 20 例协议样本，也不在定向补录名单里 —— 第一标注人的期望值未经第二次独立复读。（v2 首跑正是在这一例上翻的车：手册 §8 第 9 条把 `MODULE-7` 明确列为型号标识形态，而实现里的正则要求后缀至少 2 位，对不上。）",
+      "kind": "未经二标",
+      "basis": "tests/gold/ANNOTATION.md §8 第 9 条、§11.1 抽样规则、§7.2 争议处理流程",
+      "status": "reviewed",
+      "review_result": "hold / ATTRIBUTION_ANALYZER_CONTEXT_MISSING（规则 R8）· 完全一致"
+    },
+    {
+      "case_id": "G-D2-03",
+      "reason": "失败归因子集样例，从未进入双标复核的 20 例协议样本，也不在定向补录名单里 —— 第一标注人的期望值未经第二次独立复读。",
+      "kind": "未经二标",
+      "basis": "tests/gold/ANNOTATION.md §11.1 抽样规则、§7.2 争议处理流程",
+      "status": "reviewed",
+      "review_result": "hold / ATTRIBUTION_ANALYZER_CONTEXT_MISSING（规则 R8）· 完全一致"
+    }
+  ]
+}

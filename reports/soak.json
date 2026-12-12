@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-09T21:40:11.563Z",
+  "tool": "bench-soak",
+  "purpose": "长时间运行守卫：桌面常驻产品连开数天，内存占用不得随历史事件数增长；索引必须能由 events/*.jsonl 全量重建，重建前后逐字段一致。",
+  "config": {
+    "runs": 500,
+    "events_target": 5000,
+    "max_growth_pct": 10,
+    "data_dir": "<运行时临时目录，用后即弃>",
+    "gc_exposed": true
+  },
+  "product_path_probe": {
+    "file": "tests/fixtures/oru-sample.hl7",
+    "ok": true,
+    "event_types": [
+      "run.created",
+      "step.recorded",
+      "run.state_changed",
+      "step.recorded",
+      "run.state_changed",
+      "run.adjudicated",
+      "step.recorded",
+      "run.state_changed"
+    ],
+    "reason": "",
+    "note": "守卫场景里的合成事件类型与字段对齐这里列出的主路径事件；主路径整体耗时与规模由 npm run bench / npm run bench:scale 覆盖。"
+  },
+  "guarded_mode": {
+    "description": "守卫模式：事件只落盘，内存里只留索引投影（retainEvents: false）",
+    "baseline": {
+      "events": 4000,
+      "runs": 500,
+      "index_events": 4000,
+      "retained_events": 0,
+      "memory": {
+        "heap_used_bytes": 11347584,
+        "heap_total_bytes": 20447232,
+        "rss_bytes": 107708416,
+        "external_bytes": 6072076
+      },
+      "event_files": 500,
+      "event_lines": 4000
+    },
+    "final": {
+      "events": 5000,
+      "runs": 500,
+      "index_events": 5000,
+      "retained_events": 0,
+      "memory": {
+        "heap_used_bytes": 11397400,
+        "heap_total_bytes": 20447232,
+        "rss_bytes": 107888640,
+        "external_bytes": 6072116
+      },
+      "event_files": 500,
+      "event_lines": 5000
+    },
+    "memory_growth_pct": 0.44,
+    "rss_growth_pct": 0.17,
+    "events_growth_pct": 25,
+    "bytes_per_1000_events": 49816,
+    "note": "守卫模式的残余增长来自索引自身（每条标本多两个字段：回执号 + 归档标记），不是来自事件副本 —— 内存里保留的事件副本恒为 0 条。"
+  },
+  "legacy_mode": {
+    "description": "对照组：内存里保留每条事件副本（retainEvents: true）",
+    "baseline": {
+      "events": 4000,
+      "runs": 500,
+      "index_events": 4000,
+      "retained_events": 4000,
+      "memory": {
+        "heap_used_bytes": 13729728,
+        "heap_total_bytes": 31457280,
+        "rss_bytes": 121159680,
+        "external_bytes": 6072116
+      },
+      "event_files": 500,
+      "event_lines": 4000
+    },
+    "final": {
+      "events": 5000,
+      "runs": 500,
+      "index_events": 5000,
+      "retained_events": 5000,
+      "memory": {
+        "heap_used_bytes": 13971040,
+        "heap_total_bytes": 31719424,
+        "rss_bytes": 121520128,
+        "external_bytes": 6072116
+      },
+      "event_files": 500,
+      "event_lines": 5000
+    },
+    "memory_growth_pct": 1.76,
+    "bytes_per_1000_events": 241312,
+    "note": "对照组留着事件副本，内存增幅明显更大 —— 这说明守卫模式确实在起作用，而不是「两种模式一样、测不出差别」。"
+  },
+  "index_rebuild": {
+    "rebuilt_runs": 500,
+    "rebuilt_events": 5000,
+    "restored_events": 5000,
+    "torn_lines": 0,
+    "skipped_lines": 0,
+    "event_files_on_disk": 500,
+    "event_lines_on_disk": 5000,
+    "index_runs_before": 500,
+    "index_events_before": 5000,
+    "identical": true
+  },
+  "verdict": {
+    "memory_growth_pct": 0.44,
+    "max_growth_pct": 10,
+    "memory_ok": true,
+    "index_consistent": true,
+    "rebuild_identical": true,
+    "legacy_growth_pct": 1.76,
+    "legacy_final_heap_delta_bytes": 2573640,
+    "passed": true
+  },
+  "disclaimer": "本报告量的是**内存占用、索引规模与重建一致性**，不是准确率；判得对不对看 reports/gold-matrix.json（人工标注金标准）。"
+}

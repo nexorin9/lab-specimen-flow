@@ -1,0 +1,156 @@
+{
+  "name": "lab-specimen-flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "检验标本流转与回传系统 — HL7/文件/HIS 四形态取数，标本运行引擎，幂等写回 LIS",
+  "productName": "检验标本流转与回传系统",
+  "author": "ChaosForge",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main/index.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit",
+    "build:renderer": "vite build",
+    "build:main": "node scripts/build-main.mjs",
+    "app": "npm run build:renderer && npm run build:main && electron dist/main/index.cjs",
+    "app:smoke": "npm run build:renderer && npm run build:main && node scripts/electron-smoke.mjs",
+    "test": "vitest run",
+    "cli": "node src/cli/index.ts",
+    "slice": "node src/cli/slice.ts",
+    "snapshot": "node src/cli/snapshot.ts",
+    "filedrop": "node src/cli/filedrop.ts",
+    "export": "node src/cli/export.ts",
+    "his": "node src/cli/his.ts",
+    "his-sql": "node src/cli/his-sql.ts",
+    "rules:export": "node src/cli/rule-basis.ts",
+    "gold:eval": "node src/cli/gold-eval.ts",
+    "gold:eval:v1": "node src/cli/gold-eval.ts --version v1 --out-dir reports",
+    "gold:review": "node src/cli/gold-second-review.ts",
+    "gen:corpus": "node scripts/gen-corpus.ts",
+    "bench": "node scripts/bench.ts",
+    "bench:cli": "node src/cli/index.ts bench",
+    "bench:scale": "node scripts/bench-scale.ts",
+    "bench:soak": "node --expose-gc scripts/bench-soak.ts",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "capture:tokens": "node scripts/capture-token-sheet.mjs",
+    "capture:ui": "node scripts/capture-ui-skeleton.mjs",
+    "capture:ui:main": "node scripts/capture-ui-main.mjs",
+    "capture:ui:viewports": "node scripts/capture-ui-viewports.mjs",
+    "capture:ui:critical": "node scripts/capture-ui-critical.mjs",
+    "capture:ui:anomaly": "node scripts/capture-ui-anomaly.mjs",
+    "capture:ui:config": "node scripts/capture-ui-config.mjs",
+    "capture:screenshots": "node scripts/screenshots.ts",
+    "seed:anomaly": "node scripts/seed-anomaly-store.ts --data-dir data/anomaly-store --out data/anomaly-snapshot.json",
+    "seed:handover": "node scripts/seed-handover-store.ts --data-dir data/handover-store --out data/handover-snapshot.json",
+    "check:offline": "node scripts/check-offline.mjs",
+    "package": "npm run build:renderer && npm run build:main && npm run check:offline && node scripts/package.mjs",
+    "package:mac": "npm run build:renderer && npm run build:main && npm run check:offline && node scripts/package.mjs --mac --arch=arm64 && node scripts/package.mjs --mac --arch=x64",
+    "package:win": "npm run build:renderer && npm run build:main && npm run check:offline && node scripts/package.mjs --win --arch=x64"
+  },
+  "build": {
+    "appId": "cn.chaosforge.labspecimenflow",
+    "productName": "检验标本流转与回传系统",
+    "artifactName": "LabSpecimenFlow-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "!**/*.map",
+      "!**/*.tsbuildinfo"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/tray-icon.png",
+        "to": "tray-icon.png"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/oracledb/**/*"
+    ],
+    "npmRebuild": false,
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.medical",
+      "darkModeSupport": true,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "identity": null,
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "本工具在本机监听标本采集端口（MLLP），并访问院内 LIS / HIS 地址。",
+        "NSRequiresAquaSystemAppearance": false
+      }
+    },
+    "dmg": {
+      "title": "检验标本流转与回传系统 ${version}",
+      "artifactName": "LabSpecimenFlow-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "检验标本流转与回传",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.468.0",
+    "playwright-core": "^1.55.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  },
+  "optionalDependencies": {
+    "oracledb": "^26.1.0"
+  },
+  "allowScripts": {
+    "electron": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "local",
+  "input": "tests/fixtures",
+  "file_count": 1,
+  "observation_count": 1,
+  "iterations": 3,
+  "stages": [
+    {
+      "stage": "解析",
+      "ms": 0
+    },
+    {
+      "stage": "裁决",
+      "ms": 1
+    },
+    {
+      "stage": "导出",
+      "ms": 0
+    }
+  ],
+  "total_ms": 1,
+  "total_seconds": 0.001,
+  "spread_ms": 3,
+  "artifact": "reports/cli-bench.json",
+  "note": "复跑 3 次取中位数；量的是本机这一段的耗时与条数，不是准确率（准确率看 reports/gold-matrix.json）",
+  "rounds": [
+    {
+      "parse_ms": 0,
+      "adjudicate_ms": 3,
+      "export_ms": 1,
+      "total_ms": 4,
+      "observation_count": 1,
+      "run_count": 1
+    },
+    {
+      "parse_ms": 0,
+      "adjudicate_ms": 1,
+      "export_ms": 0,
+      "total_ms": 1,
+      "observation_count": 1,
+      "run_count": 1
+    },
+    {
+      "parse_ms": 0,
+      "adjudicate_ms": 0,
+      "export_ms": 0,
+      "total_ms": 1,
+      "observation_count": 1,
+      "run_count": 1
+    }
+  ]
+}

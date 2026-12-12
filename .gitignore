@@ -1,0 +1,35 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+release/
+coverage/
+.vite/
+
+# 运行时数据与日志（out/ 是竖切与导出的运行时产物目录；events/ 是 append-only 事件流；archive/ 是可从事件流重建的归档投影）
+out/
+logs/
+data/
+events/
+archive/
+*.log
+*.tmp
+*.temp
+
+# 本机配置与凭据（.env.example 是模板，必须入库）
+.env
+.env.local
+.env.*.local
+
+# 缓存
+__pycache__/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# round 元数据：不属于产品仓库
+score.json
+
+# 注意：qrcode.jpg 是 README 关注区块引用的图片，禁止排除

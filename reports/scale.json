@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-09T21:40:11.040Z",
+  "config": {
+    "corpus": "data/corpus",
+    "corpus_generated": false,
+    "count": 2000,
+    "seed": 42,
+    "repeat": 2,
+    "query_samples": 100,
+    "concurrency_limit": 2,
+    "throttle_limit": 0,
+    "throttle_window_ms": 60000,
+    "critical_list": "tests/fixtures/critical-list.csv"
+  },
+  "rounds": [
+    {
+      "total_ms": 1179,
+      "stages": [
+        {
+          "stage": "inbound",
+          "label": "入站解析",
+          "ms": 65,
+          "share_pct": 5.5,
+          "detail": "HL7 2000 份报文 → 3255 条观测（27ms）；仪器导出表 → 3255 条观测（38ms）"
+        },
+        {
+          "stage": "binding",
+          "label": "HIS 侧绑定取数",
+          "ms": 2,
+          "share_pct": 0.2,
+          "detail": "查 2000 个标本号；命中 1984、歧义 18、号段不符 16、查无此单 16"
+        },
+        {
+          "stage": "engine",
+          "label": "落运行 + 裁决 + 落事件流",
+          "ms": 672,
+          "share_pct": 57,
+          "detail": "3255 条运行落 append-only 事件流；放行 2967 / 挂起 60 / 拒判 228"
+        },
+        {
+          "stage": "queue",
+          "label": "回传队列（筛选 + 归队）",
+          "ms": 1,
+          "share_pct": 0.1,
+          "detail": "可回传 2967 条入队；危急值挂起等人签字 60 条（不进回传队列）"
+        },
+        {
+          "stage": "writeback",
+          "label": "过闸门 + 出站写回",
+          "ms": 323,
+          "share_pct": 27.4,
+          "detail": "放行 2967 条、等待 0 条；写回尝试 2967 条、成功 2967 条（回执 2967 个）、失败 0 条"
+        },
+        {
+          "stage": "replay",
+          "label": "重放自检",
+          "ms": 102,
+          "share_pct": 8.7,
+          "detail": "重放 2967 条，幂等台账拦下 2967 条；外发次数增量 0（须为 0）"
+        }
+      ],
+      "peak_rss_bytes": 213794816,
+      "peak_rss_mb": 203.9,
+      "rss_samples": 2021,
+      "event_stream_bytes": 11129759,
+      "event_files": 3255,
+      "event_count": 35121,
+      "index_runs": 3255,
+      "observation_count": 3255,
+      "specimen_count": 2000,
+      "conformance": {
+        "hl7_observations": 3255,
+        "filedrop_observations": 3255,
+        "specimen_set_equal": true,
+        "note": "两条取数路（HL7 报文 / 仪器导出表）在同一份语料上读出的标本集合应当一致；差异只允许出现在来源标记字段。"
+      },
+      "his": {
+        "queried": 2000,
+        "matched": 1984,
+        "ambiguous": 18,
+        "mismatched": 16,
+        "not_found": 16
+      },
+      "verdicts": {
+        "accept": 2967,
+        "reject": 228,
+        "hold": 60
+      },
+      "states": {
+        "已回传": 2967,
+        "待人工处理": 228,
+        "危急值待确认": 60
+      },
+      "queue": {
+        "queued": 2967,
+        "allowed": 2967,
+        "waiting": 0,
+        "critical_held": 60,
+        "concurrency_limit": 2,
+        "throttle_limit": 0,
+        "note": "限并发 2 条/台、限速 不限；危急值标本挂在「危急值待确认」等人签字，不进回传队列，所以队列里没有插队对象。"
+      },
+      "writeback": {
+        "attempted": 2967,
+        "succeeded": 2967,
+        "failed": 0,
+        "receipts": 2967,
+        "replay_attempts": 2967,
+        "replay_skipped": 2967,
+        "replay_external_calls": 0,
+        "endpoint": "本机协议替身（127.0.0.1；出站客户端、请求体字段规范、幂等键头与回执语义为真实实现，真实院内 LIS 端点本轮不实连）"
+      },
+      "index_query": {
+        "samples": 100,
+        "avg_us": 0.2,
+        "p95_us": 0.4,
+        "max_us": 1.8
+      },
+      "note": "本轮量的是耗时、内存、体积与条数，**不是准确率**；判得对不对看 reports/gold-matrix.json（人工标注金标准）。输入为任务 47 的合成语料，**不参与通过判定**。"
+    },
+    {
+      "total_ms": 1197,
+      "stages": [
+        {
+          "stage": "inbound",
+          "label": "入站解析",
+          "ms": 58,
+          "share_pct": 4.8,
+          "detail": "HL7 2000 份报文 → 3255 条观测（21ms）；仪器导出表 → 3255 条观测（37ms）"
+        },
+        {
+          "stage": "binding",
+          "label": "HIS 侧绑定取数",
+          "ms": 1,
+          "share_pct": 0.1,
+          "detail": "查 2000 个标本号；命中 1984、歧义 18、号段不符 16、查无此单 16"
+        },
+        {
+          "stage": "engine",
+          "label": "落运行 + 裁决 + 落事件流",
+          "ms": 696,
+          "share_pct": 58.1,
+          "detail": "3255 条运行落 append-only 事件流；放行 2967 / 挂起 60 / 拒判 228"
+        },
+        {
+          "stage": "queue",
+          "label": "回传队列（筛选 + 归队）",
+          "ms": 1,
+          "share_pct": 0.1,
+          "detail": "可回传 2967 条入队；危急值挂起等人签字 60 条（不进回传队列）"
+        },
+        {
+          "stage": "writeback",
+          "label": "过闸门 + 出站写回",
+          "ms": 322,
+          "share_pct": 26.9,
+          "detail": "放行 2967 条、等待 0 条；写回尝试 2967 条、成功 2967 条（回执 2967 个）、失败 0 条"
+        },
+        {
+          "stage": "replay",
+          "label": "重放自检",
+          "ms": 106,
+          "share_pct": 8.9,
+          "detail": "重放 2967 条，幂等台账拦下 2967 条；外发次数增量 0（须为 0）"
+        }
+      ],
+      "peak_rss_bytes": 222871552,
+      "peak_rss_mb": 212.5,
+      "rss_samples": 2021,
+      "event_stream_bytes": 11129759,
+      "event_files": 3255,
+      "event_count": 35121,
+      "index_runs": 3255,
+      "observation_count": 3255,
+      "specimen_count": 2000,
+      "conformance": {
+        "hl7_observations": 3255,
+        "filedrop_observations": 3255,
+        "specimen_set_equal": true,
+        "note": "两条取数路（HL7 报文 / 仪器导出表）在同一份语料上读出的标本集合应当一致；差异只允许出现在来源标记字段。"
+      },
+      "his": {
+        "queried": 2000,
+        "matched": 1984,
+        "ambiguous": 18,
+        "mismatched": 16,
+        "not_found": 16
+      },
+      "verdicts": {
+        "accept": 2967,
+        "reject": 228,
+        "hold": 60
+      },
+      "states": {
+        "已回传": 2967,
+        "待人工处理": 228,
+        "危急值待确认": 60
+      },
+      "queue": {
+        "queued": 2967,
+        "allowed": 2967,
+        "waiting": 0,
+        "critical_held": 60,
+        "concurrency_limit": 2,
+        "throttle_limit": 0,
+        "note": "限并发 2 条/台、限速 不限；危急值标本挂在「危急值待确认」等人签字，不进回传队列，所以队列里没有插队对象。"
+      },
+      "writeback": {
+        "attempted": 2967,
+        "succeeded": 2967,
+        "failed": 0,
+        "receipts": 2967,
+        "replay_attempts": 2967,
+        "replay_skipped": 2967,
+        "replay_external_calls": 0,
+        "endpoint": "本机协议替身（127.0.0.1；出站客户端、请求体字段规范、幂等键头与回执语义为真实实现，真实院内 LIS 端点本轮不实连）"
+      },
+      "index_query": {
+        "samples": 100,
+        "avg_us": 0.3,
+        "p95_us": 0.3,
+        "max_us": 12.1
+      },
+      "note": "本轮量的是耗时、内存、体积与条数，**不是准确率**；判得对不对看 reports/gold-matrix.json（人工标注金标准）。输入为任务 47 的合成语料，**不参与通过判定**。"
+    }
+  ],
+  "median": {
+    "total_ms": 1188,
+    "peak_rss_mb": 203.9,
+    "event_stream_bytes": 11129759,
+    "index_runs": 3255,
+    "observation_count": 3255,
+    "index_query_avg_us": 0.2
+  },
+  "reproducibility": {
+    "threshold_pct": 40,
+    "total_ms": [
+      1179,
+      1197
+    ],
+    "spread_ms": 18,
+    "spread_pct": 1.5,
+    "within_threshold": true,
+    "note": "同一份语料（同 seed 42）复跑 2 次，单轮总耗时的最大偏差 1.5%，允许上限 40%。超过上限说明机器负载或实现有波动，先查环境再谈结论。"
+  },
+  "index_scaling": {
+    "baseline_specimens": 200,
+    "baseline_index_runs": 339,
+    "baseline_index_query_avg_us": 0.1,
+    "scale_specimens": 2000,
+    "scale_index_runs": 3255,
+    "scale_index_query_avg_us": 0.2,
+    "degraded": false,
+    "note": "append-only JSONL + 内存索引：索引查询按 run_id 命中内存表，规模变大只增加表长，不增加查询步数。判据：规模轮的抽样查询平均耗时不超过小规模基线的 2 倍（基线为 0 时按未退化计 —— 内存命中是亚微秒级，比值本身对噪声敏感，真正的结论是查询步数不随表长增长）。"
+  },
+  "disclaimer": "本报告量的是耗时、内存、体积与条数，**不是准确率**；判得对不对看 reports/gold-matrix.json（人工标注金标准）。输入为任务 47 的合成语料，**不参与通过判定**。"
+}

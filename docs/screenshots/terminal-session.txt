@@ -1,0 +1,16 @@
+$ npm run slice -- --input tests/fixtures/oru-sample.hl7 --out out/verdicts.jsonl
+
+标本流转 · 竖切自检（HL7 ORU^R01 → 判定 → 落盘）
+  输入      tests/fixtures/oru-sample.hl7
+  报文      ORU^R01 · 控制号 MSG00001 · 版本 2.5.1 · 段数 7
+  观测      1 条
+  ── 判定 1/1
+     标本      LAB202612091234 · 申请单 ORD20261209001 · 项目 K 血钾
+     结论      accept · 规则 R1,R2,R7 · 状态 结果已产出
+     理由      身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列
+     锚点      OBX-11 = F（oru-sample.hl7 第 7 行）
+     证据句    OBX|1|NM|K^血钾||5.4|mmol/L|3.9-6.1|H|||F|||20261209094100
+  产物      out/verdicts.jsonl（1 行）
+
+$ echo $?
+0

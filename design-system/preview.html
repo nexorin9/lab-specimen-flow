@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>设计令牌自检页 · 检验标本流转与回传系统</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      /* 自检页只消费令牌，不写裸值；状态文案与图标并存，不靠颜色单独表意 */
+      body {
+        margin: 0;
+        padding: var(--space-8);
+        background: var(--color-background);
+        color: var(--color-foreground);
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
+      }
+      h1 {
+        font-size: var(--text-2xl);
+        margin-bottom: var(--space-2);
+      }
+      h2 {
+        font-size: var(--text-xl);
+        margin: var(--space-8) 0 var(--space-3);
+        padding-bottom: var(--space-2);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .lead {
+        color: var(--color-foreground-muted);
+        font-size: var(--text-sm);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-3);
+      }
+      .card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-4);
+        box-shadow: var(--shadow-1);
+      }
+      .swatch {
+        height: var(--space-10);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-border);
+        margin-bottom: var(--space-2);
+      }
+      .name {
+        font-size: var(--text-xs);
+        color: var(--color-foreground-muted);
+        font-family: var(--font-code);
+      }
+      .label {
+        font-size: var(--text-sm);
+        font-weight: var(--weight-semibold);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        height: var(--badge-h);
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--color-border);
+        font-size: var(--text-xs);
+        font-weight: var(--weight-medium);
+      }
+      .badge .dot {
+        width: var(--space-2);
+        height: var(--space-2);
+        border-radius: var(--radius-pill);
+        background: currentColor;
+        flex: none;
+      }
+      .states {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+      .scale {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+      }
+      .scale span {
+        font-family: var(--font-code);
+      }
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: var(--space-2);
+      }
+      .bar {
+        height: var(--space-6);
+        border-radius: var(--radius-sm);
+      }
+      .bar-queued {
+        background: var(--timeline-queued-bg);
+        border: 1px dashed var(--timeline-queued);
+        width: var(--space-10);
+      }
+      .bar-run {
+        background: var(--timeline-run-bg);
+        border: 1px solid var(--timeline-run);
+        width: var(--space-10);
+      }
+      .bar-waiting {
+        background: var(--timeline-waiting-bg);
+        border: 1px solid var(--timeline-waiting);
+        width: var(--space-10);
+      }
+      .bar-concurrency {
+        background: var(--timeline-concurrency-bg);
+        border: 1px dashed var(--timeline-concurrency);
+        width: var(--space-10);
+      }
+      .bar-failed {
+        background: var(--timeline-failed-bg);
+        border: 1px solid var(--timeline-failed);
+        width: var(--space-10);
+      }
+      .bar-pending {
+        background: var(--timeline-pending-pattern);
+        border: 1px solid var(--color-border-strong);
+        width: var(--space-10);
+      }
+      table {
+        width: 100%;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      th {
+        height: var(--header-h);
+        padding: 0 var(--space-3);
+        font-size: var(--text-xs);
+        background: var(--color-surface-sunken);
+        border-bottom: 1px solid var(--color-border);
+      }
+      td {
+        height: var(--row-h);
+        padding: 0 var(--space-3);
+        font-size: var(--text-sm);
+        border-bottom: 1px solid var(--color-border);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      td.numeric,
+      th.numeric {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .mono {
+        font-family: var(--font-code);
+      }
+      .muted {
+        color: var(--color-foreground-muted);
+      }
+      button {
+        height: var(--btn-h-md);
+        padding: 0 var(--space-4);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-primary);
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        cursor: pointer;
+        transition: transform var(--dur-1) var(--ease-out);
+      }
+      button:hover {
+        background: var(--color-primary-hover);
+      }
+      button:active {
+        transform: translateY(var(--press-offset));
+      }
+      button:focus-visible {
+        outline: var(--ring-width) solid var(--color-ring);
+        outline-offset: var(--ring-offset);
+      }
+      .secondary {
+        background: var(--color-surface);
+        color: var(--color-primary);
+      }
+      @media (max-width: 1200px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>设计令牌自检页</h1>
+    <p class="lead">
+      直接加载 <span class="mono">design-system/tokens.css</span> 渲染，用于肉眼核对
+      状态色、时间轴段、字号阶梯与数值对齐。本页是开发自检工具，不是产品界面。
+    </p>
+
+    <h2>标本状态色（文案 + 圆点，不靠颜色单独表意）</h2>
+    <div class="states">
+      <span class="badge" style="color: var(--state-registered); background: var(--state-registered-bg); border-color: var(--state-registered-border);"><span class="dot"></span>已登记</span>
+      <span class="badge" style="color: var(--state-collected); background: var(--state-collected-bg); border-color: var(--state-collected-border);"><span class="dot"></span>已收样</span>
+      <span class="badge" style="color: var(--state-analyzed); background: var(--state-analyzed-bg); border-color: var(--state-analyzed-border);"><span class="dot"></span>已上机</span>
+      <span class="badge" style="color: var(--state-result); background: var(--state-result-bg); border-color: var(--state-result-border);"><span class="dot"></span>结果已产出</span>
+      <span class="badge" style="color: var(--state-sending); background: var(--state-sending-bg); border-color: var(--state-sending-border);"><span class="dot"></span>回传中</span>
+      <span class="badge" style="color: var(--state-sent); background: var(--state-sent-bg); border-color: var(--state-sent-border);"><span class="dot"></span>已回传</span>
+      <span class="badge" style="color: var(--state-archived); background: var(--state-archived-bg); border-color: var(--state-archived-border);"><span class="dot"></span>已归档</span>
+      <span class="badge" style="color: var(--state-manual); background: var(--state-manual-bg); border-color: var(--state-manual-border);"><span class="dot"></span>待人工处理</span>
+      <span class="badge" style="color: var(--state-critical-pending); background: var(--state-critical-pending-bg); border-color: var(--state-critical-pending-border);"><span class="dot"></span>危急值待确认</span>
+      <span class="badge" style="color: var(--state-critical-notified); background: var(--state-critical-notified-bg); border-color: var(--state-critical-notified-border);"><span class="dot"></span>危急值已通知</span>
+    </div>
+
+    <h2>语义四色</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="swatch" style="background: var(--color-danger);"></div>
+        <div class="label">危险</div>
+        <div class="name">--color-danger</div>
+      </div>
+      <div class="card">
+        <div class="swatch" style="background: var(--color-warning);"></div>
+        <div class="label">警告</div>
+        <div class="name">--color-warning</div>
+      </div>
+      <div class="card">
+        <div class="swatch" style="background: var(--color-success);"></div>
+        <div class="label">成功</div>
+        <div class="name">--color-success</div>
+      </div>
+      <div class="card">
+        <div class="swatch" style="background: var(--color-info);"></div>
+        <div class="label">信息</div>
+        <div class="name">--color-info</div>
+      </div>
+    </div>
+
+    <h2>时间轴段样式</h2>
+    <div class="bar-row"><span class="bar bar-queued"></span><span class="muted">排队段（弱化 · 点纹）</span></div>
+    <div class="bar-row"><span class="bar bar-run"></span><span class="muted">执行段（实心）</span></div>
+    <div class="bar-row"><span class="bar bar-waiting"></span><span class="muted">等签字段（高亮）</span></div>
+    <div class="bar-row"><span class="bar bar-concurrency"></span><span class="muted">并发等待段（虚线）</span></div>
+    <div class="bar-row"><span class="bar bar-failed"></span><span class="muted">失败段（实心红）</span></div>
+    <div class="bar-row"><span class="bar bar-pending"></span><span class="muted">未完成段（斜纹）</span></div>
+
+    <h2>字号阶梯</h2>
+    <div class="scale">
+      <span style="font-size: var(--text-2xs);">11px 辅助标记</span>
+      <span style="font-size: var(--text-xs);">12px 表头</span>
+      <span style="font-size: var(--text-sm);">13px 表格正文</span>
+      <span style="font-size: var(--text-base);">14px 正文</span>
+      <span style="font-size: var(--text-lg);">16px 区块标题</span>
+      <span style="font-size: var(--text-xl);">20px 小节标题</span>
+      <span style="font-size: var(--text-2xl);">26px 页面主标题</span>
+      <span style="font-size: var(--text-stat);">28px 关键数字</span>
+    </div>
+
+    <h2>数值列对齐（tabular-nums）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>标本号</th>
+          <th>仪器</th>
+          <th>当前步骤</th>
+          <th class="numeric">等待时长</th>
+          <th class="numeric">重试次数</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">S20261209-0182</td>
+          <td>AU-5800</td>
+          <td>回传</td>
+          <td class="numeric">00:42</td>
+          <td class="numeric">1</td>
+          <td>
+            <span class="badge" style="color: var(--state-sending); background: var(--state-sending-bg); border-color: var(--state-sending-border);"><span class="dot"></span>回传中</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono">S20261209-0197</td>
+          <td>AU-5800</td>
+          <td>危急值确认</td>
+          <td class="numeric">12:07</td>
+          <td class="numeric">0</td>
+          <td>
+            <span class="badge" style="color: var(--state-critical-pending); background: var(--state-critical-pending-bg); border-color: var(--state-critical-pending-border);"><span class="dot"></span>危急值待确认</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono">S20261209-0203</td>
+          <td>BS-830</td>
+          <td>回传</td>
+          <td class="numeric">03:18</td>
+          <td class="numeric">3</td>
+          <td>
+            <span class="badge" style="color: var(--state-manual); background: var(--state-manual-bg); border-color: var(--state-manual-border);"><span class="dot"></span>待人工处理</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>控件七态抽样</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="label">默认</div>
+        <p class="muted">主按钮与次按钮</p>
+        <button>重放失败写回</button>
+        <button class="secondary">导出异常清单</button>
+      </div>
+      <div class="card">
+        <div class="label">焦点可见</div>
+        <p class="muted">Tab 键可辨</p>
+        <button autofocus>双人核对签字</button>
+      </div>
+      <div class="card">
+        <div class="label">禁用</div>
+        <p class="muted">未选标本时不可用</p>
+        <button disabled>确认推进</button>
+      </div>
+      <div class="card">
+        <div class="label">空态</div>
+        <p class="muted">说明 + 下一步动作</p>
+        <p class="muted">当前没有待回传标本。下一批结果到达后会自动入队。</p>
+      </div>
+    </div>
+  </body>
+</html>

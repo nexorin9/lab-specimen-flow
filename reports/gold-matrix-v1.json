@@ -1,0 +1,561 @@
+{
+  "version": "v1",
+  "generated_at": "2026-12-09T14:17:22.068Z",
+  "gold_file": "tests/gold/cases.jsonl",
+  "total_cases": 81,
+  "cohorts": {
+    "release": 74,
+    "attribution": 7
+  },
+  "metrics": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "tn": 43,
+    "precision": 1,
+    "recall": 1,
+    "reject_rate": 0.28378378378378377,
+    "hold_rate": 0.02702702702702703,
+    "block_rate": 0.581081081081081
+  },
+  "metrics_all": {
+    "tp": 31,
+    "fp": 7,
+    "fn": 0,
+    "tn": 43,
+    "precision": 0.8157894736842105,
+    "recall": 1,
+    "reject_rate": 0.25925925925925924,
+    "hold_rate": 0.024691358024691357,
+    "block_rate": 0.6172839506172839
+  },
+  "metrics_release": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "tn": 43,
+    "precision": 1,
+    "recall": 1,
+    "reject_rate": 0.28378378378378377,
+    "hold_rate": 0.02702702702702703,
+    "block_rate": 0.581081081081081
+  },
+  "metrics_attribution": {
+    "tp": 0,
+    "fp": 7,
+    "fn": 0,
+    "tn": 0,
+    "precision": 0,
+    "recall": 1,
+    "reject_rate": 0,
+    "hold_rate": 0,
+    "block_rate": 1
+  },
+  "thresholds": {
+    "precision": {
+      "value": 1,
+      "limit": 0.9,
+      "pass": true
+    },
+    "recall": {
+      "value": 1,
+      "limit": 0.85,
+      "pass": true
+    },
+    "reject_rate": {
+      "value": 0.28378378378378377,
+      "min": 0.15,
+      "max": 0.4,
+      "pass": true
+    }
+  },
+  "matrix": {
+    "accept": {
+      "accept": 31,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 41,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 2
+    }
+  },
+  "matrix_all": {
+    "accept": {
+      "accept": 31,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 41,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 7,
+      "reject": 0,
+      "hold": 2
+    }
+  },
+  "matrix_release": {
+    "accept": {
+      "accept": 31,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 41,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 2
+    }
+  },
+  "matrix_attribution": {
+    "accept": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 0
+    },
+    "reject": {
+      "accept": 0,
+      "reject": 0,
+      "hold": 0
+    },
+    "hold": {
+      "accept": 7,
+      "reject": 0,
+      "hold": 0
+    }
+  },
+  "errors": [],
+  "attribution_pending": [
+    {
+      "case_id": "G-D1-01",
+      "gold_line": 66,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|K^血钾||5.4|mmol/L|3.9-6.1|H|||F|||20261212103600"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "厂商内部错误码 E-1130，含义未见于本院任何告警对照表：判不出失败类别"
+    },
+    {
+      "case_id": "G-D1-02",
+      "gold_line": 67,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|K^血钾||5.5|mmol/L|3.9-6.1|H|||F|||20261212103700"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "只有一个十六进制错误码 0x81，没有任何描述文本"
+    },
+    {
+      "case_id": "G-D1-03",
+      "gold_line": 68,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|GLU^葡萄糖||5.8|mmol/L|3.9-6.1|N|||F|||20261212103800"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "工程师的口头描述，语义不足以映射到受控类别"
+    },
+    {
+      "case_id": "G-D1-04",
+      "gold_line": 69,
+      "group": "负样本·应判不出·告警语义不明",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_UNRESOLVED",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|K^血钾||5.6|mmol/L|3.9-6.1|H|||F|||20261212103900"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "告警文本同时暗示两种可能类别，证据不足"
+    },
+    {
+      "case_id": "G-D2-01",
+      "gold_line": 70,
+      "group": "负样本·应判不出·缺仪器型号上下文",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|K^血钾||5.7|mmol/L|3.9-6.1|H|||F|||20261212104000"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "A-402 是某型号专属告警码，但这条运行没有带仪器型号上下文，无法判断含义"
+    },
+    {
+      "case_id": "G-D2-02",
+      "gold_line": 71,
+      "group": "负样本·应判不出·缺仪器型号上下文",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|WBC^白细胞||6.2|10^9/L|3.5-9.5|N|||F|||20261212104100"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "模块等待类告警，型号字段为空串（配置里没登记）"
+    },
+    {
+      "case_id": "G-D2-03",
+      "gold_line": 72,
+      "group": "负样本·应判不出·缺仪器型号上下文",
+      "negative_kind": "应判不出",
+      "is_negative": true,
+      "cohort": "attribution",
+      "expected_verdict": "hold",
+      "actual_verdict": "accept",
+      "expected_error_code": "ATTRIBUTION_ANALYZER_CONTEXT_MISSING",
+      "actual_error_code": null,
+      "expected_rule_id": "R8",
+      "actual_rule_id": "R1,R2,R7",
+      "expected_rules": [
+        "R8"
+      ],
+      "actual_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "missing_rules": [
+        "R8"
+      ],
+      "extra_rules": [
+        "R1",
+        "R2",
+        "R7"
+      ],
+      "verdict_matched": false,
+      "error_code_matched": false,
+      "rule_matched": false,
+      "matched": false,
+      "evidence": {
+        "field": "OBX-11",
+        "value": "F",
+        "line": 6,
+        "segment": "OBX|1|NM|K^血钾||5.8|mmol/L|3.9-6.1|H|||F|||20261212104200"
+      },
+      "needs_human": false,
+      "reason": "身份查对齐备（标本号 + 申请单号），结果状态 F 为已审核态，可进入回传队列",
+      "note": "告警码里带型号前缀 AU-9A2，但运行未登记该型号，型号上下文缺失"
+    }
+  ],
+  "attribution_landed": [],
+  "rule_stats": [
+    {
+      "rule_id": "R1",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十条 查对制度（二）3",
+      "total": 66,
+      "errors": 7,
+      "error_rate": 0.10606060606060606,
+      "case_ids": [
+        "G-D1-01",
+        "G-D1-02",
+        "G-D1-03",
+        "G-D1-04",
+        "G-D2-01",
+        "G-D2-02",
+        "G-D2-03"
+      ]
+    },
+    {
+      "rule_id": "R2",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十条 查对制度（二）2",
+      "total": 43,
+      "errors": 7,
+      "error_rate": 0.16279069767441862,
+      "case_ids": [
+        "G-D1-01",
+        "G-D1-02",
+        "G-D1-03",
+        "G-D1-04",
+        "G-D2-01",
+        "G-D2-02",
+        "G-D2-03"
+      ]
+    },
+    {
+      "rule_id": "R3",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）3",
+      "total": 12,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R4",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）1",
+      "total": 12,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R5",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）4",
+      "total": 3,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R6",
+      "basis_label": "国卫医发〔2018〕8 号 · 第十四条 危急值报告制度（二）2",
+      "total": 14,
+      "errors": 0,
+      "error_rate": 0,
+      "case_ids": []
+    },
+    {
+      "rule_id": "R7",
+      "basis_label": "HL7 v2.5.1 · OBR-25 结果状态 / OBX-11 结果状态",
+      "total": 46,
+      "errors": 7,
+      "error_rate": 0.15217391304347827,
+      "case_ids": [
+        "G-D1-01",
+        "G-D1-02",
+        "G-D1-03",
+        "G-D1-04",
+        "G-D2-01",
+        "G-D2-02",
+        "G-D2-03"
+      ]
+    },
+    {
+      "rule_id": "R8",
+      "basis_label": "经验推断 · 待院方确认",
+      "total": 7,
+      "errors": 7,
+      "error_rate": 1,
+      "case_ids": [
+        "G-D1-01",
+        "G-D1-02",
+        "G-D1-03",
+        "G-D1-04",
+        "G-D2-01",
+        "G-D2-02",
+        "G-D2-03"
+      ]
+    }
+  ],
+  "worst_rule": {
+    "rule_id": "R8",
+    "basis_label": "经验推断 · 待院方确认",
+    "total": 7,
+    "errors": 7,
+    "error_rate": 1,
+    "case_ids": [
+      "G-D1-01",
+      "G-D1-02",
+      "G-D1-03",
+      "G-D1-04",
+      "G-D2-01",
+      "G-D2-02",
+      "G-D2-03"
+    ]
+  },
+  "pass": true,
+  "baseline": null
+}

@@ -1,0 +1,345 @@
+/* ==========================================================================
+   检验标本流转与回传系统 · 设计令牌（唯一真源）
+   --------------------------------------------------------------------------
+   规则：
+   1. 本文件是颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效的唯一来源。组件与业务
+      代码一律 var(--token)；除 0、1px、100% 外不得出现裸值。
+   2. 硬约束 uis/UI_BASELINE.md：字号阶梯 11/12/13/14/16/20/26/28/32、
+      8px 间距栅格、语义四色、动效四档、焦点环独立令牌、中文系统字体栈。
+   3. 颜色不单独承载含义：每个标本状态同时带院内文案与图标，文案映射见
+      src/engine/states.ts（StateView.label）。
+   4. 状态类令牌名与 src/engine/states.ts 的 token 字段一一对应，改名必须同步改代码。
+
+   同步产物：design-system/tokens.json（由 scripts/build-tokens.mjs 从本文件
+   生成，不要手改）；使用说明见 docs/DESIGN.md。
+   ========================================================================== */
+
+/* === PRIMITIVES · 中性色阶 === */
+:root {
+  --neutral-0: #FFFFFF;
+  --neutral-25: #FBFCFC;
+  --neutral-50: #F7F8F8;
+  --neutral-100: #EFF1F2;
+  --neutral-200: #E3E7EA;
+  --neutral-300: #CBD2D7;
+  --neutral-400: #98A2AC;
+  --neutral-500: #7A8791;
+  --neutral-600: #5B6670;
+  --neutral-700: #3E4A56;
+  --neutral-800: #2A3138;
+  --neutral-900: #1A1F24;
+}
+
+/* === PRIMITIVES · 主色（机构识别色，饱和度低于 60%） === */
+:root {
+  --primary-50: #F2F6FA;
+  --primary-100: #E4EBF3;
+  --primary-300: #9CB2CB;
+  --primary-500: #3E5C85;
+  --primary-600: #1E3A5F;
+  --primary-700: #162E4C;
+}
+
+/* === SEMANTIC · 界面语义色（状态专用，不得挪作装饰） === */
+:root {
+  --color-primary: var(--primary-600);
+  --color-on-primary: var(--neutral-0);
+  --color-primary-hover: var(--primary-700);
+  --color-primary-soft: var(--primary-50);
+
+  --color-danger: #B42318;
+  --color-on-danger: var(--neutral-0);
+  --color-danger-soft: #FEF3F2;
+  --color-danger-border: #FDA29B;
+
+  --color-warning: #B54708;
+  --color-on-warning: var(--neutral-0);
+  --color-warning-soft: #FFFAEB;
+  --color-warning-border: #FEC84B;
+
+  --color-success: #067647;
+  --color-on-success: var(--neutral-0);
+  --color-success-soft: #ECFDF3;
+  --color-success-border: #ABEFC6;
+
+  --color-info: #175CD3;
+  --color-on-info: var(--neutral-0);
+  --color-info-soft: #EFF8FF;
+  --color-info-border: #B2DDFF;
+
+  --color-background: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-sunken: var(--neutral-100);
+  --color-foreground: var(--neutral-900);
+  --color-foreground-muted: var(--neutral-600);
+  --color-foreground-subtle: var(--neutral-400);
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-overlay: rgba(26, 31, 36, 0.45);
+
+  /* 焦点环：与主色同源但加深一档，保证与相邻色 3:1 对比 */
+  --color-ring: var(--primary-700);
+  --color-ring-offset: var(--neutral-0);
+}
+
+/* === DOMAIN · 标本状态色（8 态 + 待人工处理 + 危急值两态） === */
+/* 命名与 src/engine/states.ts 的 STATE_VIEW.token 一一对应 */
+:root {
+  /* 已登记 */
+  --state-registered: var(--neutral-600);
+  --state-registered-bg: #F1F3F4;
+  --state-registered-border: var(--neutral-300);
+
+  /* 已收样 */
+  --state-collected: #0E7490;
+  --state-collected-bg: #E4F5F8;
+  --state-collected-border: #9BD9E4;
+
+  /* 已上机 */
+  --state-analyzed: #3A5BC7;
+  --state-analyzed-bg: #EBF0FD;
+  --state-analyzed-border: #B6C6F5;
+
+  /* 结果已产出 */
+  --state-result: #6B4FBB;
+  --state-result-bg: #F1EDFC;
+  --state-result-border: #D3C6F3;
+
+  /* 回传中 */
+  --state-sending: #A2620B;
+  --state-sending-bg: #FDF3E3;
+  --state-sending-border: #F5D9A8;
+
+  /* 已回传 */
+  --state-sent: #067647;
+  --state-sent-bg: #E9F7EF;
+  --state-sent-border: #A9E3C5;
+
+  /* 已归档 */
+  --state-archived: #3E4A56;
+  --state-archived-bg: #EEF0F2;
+  --state-archived-border: var(--neutral-300);
+
+  /* 待人工处理 */
+  --state-manual: #B42318;
+  --state-manual-bg: #FEF3F2;
+  --state-manual-border: #FDA29B;
+
+  /* 危急值待确认 */
+  --state-critical-pending: #C4320A;
+  --state-critical-pending-bg: #FFF1E8;
+  --state-critical-pending-border: #F9BBA1;
+
+  /* 危急值已通知 */
+  --state-critical-notified: #9A2E06;
+  --state-critical-notified-bg: #FCEBE1;
+  --state-critical-notified-border: #E8A184;
+}
+
+/* === DOMAIN · 清单行状态（在办斜纹 / 失败实心） === */
+/* 表格里「哪几行还没完、哪几行要人处理」靠底纹说话，
+   不用逐行读状态列。未完成用斜纹，失败用实心 —— 两者的轻重不能反。 */
+:root {
+  /* 未完成行：斜纹（复用时间轴的斜纹图案，弱化不抢眼） */
+  --row-ongoing-pattern: var(--timeline-pending-pattern);
+  --row-ongoing-pattern-opacity: 0.4;
+
+  /* 失败待人工行：实心底色 + 左侧色条 */
+  --row-failed-bg: var(--state-manual-bg);
+  --row-failed-border: var(--state-manual);
+  --row-failed-stripe-width: 3px;
+}
+
+/* === DOMAIN · 出站失败分色（异常清单「失败类别」列） === */
+/* 命名与 src/core/codes.ts 的 FAILURE_BUCKET_META.token 一一对应 */
+/* 分色只回答一件事：这条失败该找谁、该不该再试 */
+:root {
+  /* 配置错：4xx 请求被拒 / 缺出站配置 —— 找信息科改配置，不重试 */
+  --failure-config: #B54708;
+  --failure-config-bg: #FFFAEB;
+  --failure-config-border: #FEC84B;
+
+  /* 服务异常：5xx —— 退避重试 */
+  --failure-service: #0E7490;
+  --failure-service-bg: #E4F5F8;
+  --failure-service-border: #9BD9E4;
+
+  /* 网络错：连接失败 / 超时 —— 退避重试 */
+  --failure-network: #6B4FBB;
+  --failure-network-bg: #F1EDFC;
+  --failure-network-border: #D3C6F3;
+
+  /* 待人工核对：缺回执号 / 响应格式不对 —— 要人拿原始响应体去对 */
+  --failure-manual: #B42318;
+  --failure-manual-bg: #FEF3F2;
+  --failure-manual-border: #FDA29B;
+}
+
+/* === DOMAIN · 时间轴段样式（每段 = 主色 + 底色 + 图案） === */
+/* 命名与 src/engine/states.ts 的 StateView.timelineStyle 一一对应 */
+:root {
+  /* 排队段：弱化 */
+  --timeline-queued: var(--neutral-400);
+  --timeline-queued-bg: var(--neutral-100);
+  --timeline-queued-pattern: dotted;
+
+  /* 执行段 */
+  --timeline-run: var(--primary-500);
+  --timeline-run-bg: var(--primary-50);
+  --timeline-run-pattern: solid;
+
+  /* 等签字段（危急值双人核对签字等待） */
+  --timeline-waiting: var(--color-warning);
+  --timeline-waiting-bg: var(--color-warning-soft);
+  --timeline-waiting-pattern: solid;
+
+  /* 并发等待段（同仪器限并发排队） */
+  --timeline-concurrency: #0E7490;
+  --timeline-concurrency-bg: #E4F5F8;
+  --timeline-concurrency-pattern: dashed;
+
+  /* 失败段：实心 */
+  --timeline-failed: var(--color-danger);
+  --timeline-failed-bg: var(--color-danger-soft);
+  --timeline-failed-pattern: solid;
+
+  /* 未完成段：斜纹 */
+  --timeline-pending-pattern: repeating-linear-gradient(
+    135deg,
+    var(--neutral-300) 0,
+    var(--neutral-300) 2px,
+    var(--neutral-100) 2px,
+    var(--neutral-100) 6px
+  );
+
+  /* 段图案层：叠在段底色之上（实心 / 点阵 / 虚线 / 斜纹） */
+  --timeline-pattern-opacity: 0.55;
+  --timeline-pattern-dot-size: 6px 6px;
+  --timeline-pattern-dotted: radial-gradient(var(--neutral-400) 1px, transparent 1px);
+  --timeline-pattern-dashed: repeating-linear-gradient(
+    90deg,
+    var(--neutral-400) 0 4px,
+    transparent 4px 8px
+  );
+  --timeline-pattern-striped: var(--timeline-pending-pattern);
+
+  /* 段保底宽度：时长为 0 或未知的段也要留得下一条看得见的缝 */
+  --timeline-segment-min-width: var(--space-6);
+
+  /* 无时长段的保底宽度：刚好放得下「未知时长」四个字，不被裁成「未知…」 */
+  --timeline-segment-floored-min-width: 56px;
+}
+
+/* === TYPOGRAPHY · 字体与字号 === */
+:root {
+  /* 中文系统字体栈：院内网通常出不去，不引入需要联网加载的中文字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC',
+    'Source Han Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-code: var(--font-mono);
+
+  /* 字号阶梯（界面基数 14，正文不小于 12） */
+  --text-2xs: 0.6875rem; /* 11px 辅助标记、单位、图表轴标签 */
+  --text-xs: 0.75rem; /* 12px 表头、辅助说明、标签 */
+  --text-sm: 0.8125rem; /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem; /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem; /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem; /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem; /* 26px 页面主标题 */
+  --text-stat: 1.75rem; /* 28px 顶部关键数字 */
+  --text-3xl: 2rem; /* 32px 大屏标题 */
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-table: 1.35;
+  --leading-stat: 1.1;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-normal: 0;
+}
+
+/* === SPACING · 8px 栅格（4 为基数，8 为主格） === */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+}
+
+/* === RADIUS === */
+:root {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+}
+
+/* === SHADOW（只分卡片 / 浮层 / 模态三级） === */
+:root {
+  --shadow-1: 0 1px 2px rgba(26, 31, 36, 0.06);
+  --shadow-2: 0 4px 10px rgba(26, 31, 36, 0.1);
+  --shadow-3: 0 12px 28px rgba(26, 31, 36, 0.16);
+}
+
+/* === MOTION · 动效四档（只允许三处使用） === */
+:root {
+  --dur-1: 120ms; /* 按钮按下位移、开关、勾选 */
+  --dur-2: 180ms; /* 状态徽标切换、悬停 */
+  --dur-3: 240ms; /* 面板、抽屉、弹窗进出 */
+  --dur-4: 320ms; /* 路由切换、视图过渡 */
+
+  --ease-in: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: ease-in-out;
+
+  --press-offset: 1px;
+}
+
+/* === LAYOUT === */
+:root {
+  --layout-sidebar: 240px;
+  --layout-content-max: 1280px;
+  --layout-gutter: var(--space-6);
+  /* 宽版抽屉：内容本身是宽表时用（异常清单的聚合矩阵 + 明细表） */
+  --layout-drawer-wide: 1040px;
+  /* 证据句列的最大宽度：超了截断，完整原文在 title 里 */
+  --layout-evidence-max: 260px;
+  /* 右侧详情面板宽度：宽屏并排时占一列，窄屏时改为清单下方展开 */
+  --layout-detail-w: 380px;
+  --layout-detail-w-narrow: 320px;
+  /* 窄屏下清单表至少留这么高，否则详情面板把清单挤没 */
+  --layout-list-min-h: 320px;
+  --row-h-compact: 32px;
+  --row-h: 36px;
+  --row-h-active: 44px;
+  --header-h: 40px;
+  --topbar-h: 64px;
+}
+
+/* === COMPONENT · 控件尺寸 === */
+:root {
+  --btn-h-sm: 32px;
+  --btn-h-md: 36px;
+  --btn-h-lg: 44px;
+  --input-h: 36px;
+  --badge-h: 22px;
+
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-drawer: 20;
+  --z-modal: 30;
+  --z-toast: 40;
+}
